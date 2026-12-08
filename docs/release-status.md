@@ -2,23 +2,40 @@
 
 **Current state:** private preparation only. No public release is authorized.
 
-## Extraction rules
+## Current staged scope
 
-- Copy only individually reviewed, self-contained core source modules and their matching tests.
-- Preserve a fresh Git history; do not import the private application repository's commit history.
-- Do not copy Cloudflare configuration, Worker/Pages application code, D1 migrations, production identifiers, secrets, user records, logs, backups, MT5 bridge code, or proprietary SBT/decision-engine methodology.
-- Do not add a license until the owner confirms the final license after provenance and dependency review.
+Ten standalone modules are staged with ten focused Node test files:
+- Provider entitlement contract (provider policy defaults fail closed to review required)
+- G8 currency coverage and descriptive G8 currency strength
+- Cross-asset validation and exact timestamp alignment
+- Evidence confluence/freshness gates (scoring remains locked; no directional conclusion)
+- Intelligence observation contracts and ECB CSV history parsing
+- Rolling market correlation, OHLC normalization and stored OHLC synchronization
+
+The package has no runtime dependencies. CI uses Node's built-in test runner. The package remains marked private and has no license.
+
+## Exclusions
+
+- KOOTTRADERS application UI and shell
+- Worker/Pages runtime, Cloudflare configs, D1 migrations and production identifiers
+- Auth, accounts, user records, journal, communications and KOOTMEET
+- MT5 bridge or broker execution paths
+- Proprietary SBT methodology and application-specific decision engine
+- Production data, logs, backups, tokens, credentials or environment files
 
 ## Required gates
 
-- [ ] Verify source ownership and provenance for every included file.
-- [ ] Verify each test runs in isolation without application files, credentials, production services, or paid-provider access.
-- [ ] Review provider names, policy descriptions, and data-rights statements against current primary terms.
-- [ ] Audit dependencies, copied snippets, generated code, third-party notices, and attribution requirements.
-- [ ] Audit all refs, branches, tags, Git objects, LFS objects, Actions artifacts/logs, and release assets for secrets and private material.
-- [ ] Run secret scanning against the staged repository and its complete new history.
-- [ ] Review package metadata, CI permissions, workflows, security policy, and contribution documentation.
-- [ ] Obtain explicit owner approval before changing repository visibility or publishing a release.
+- [x] Fresh-history core repository; no application Git history imported.
+- [x] Exact source blob hashes recorded for copied source modules.
+- [x] Focused self-contained Node tests and minimal CI workflow.
+- [x] Provider entitlement defaults fail closed; API availability does not imply rights.
+- [ ] Verify source ownership and provenance for every included file and authored test.
+- [ ] Review provider names and current primary-source terms; obtain legal review where required.
+- [ ] Review dependencies, copied snippets, generated code, third-party notices and attribution requirements.
+- [ ] Audit every original repository branch, tag, Git object, LFS object, Actions artifact/log and release asset for secrets/private material.
+- [ ] Run secret scanning against a full clone of the original repository and the staged repository's complete history.
+- [ ] Review package metadata, CI permissions, workflows, security policy and contribution documentation.
+- [ ] Obtain explicit owner approval before changing visibility or publishing a release.
 
 ## License decision
 
@@ -26,4 +43,4 @@ No license is present. Apache-2.0 is the current recommendation for a permissive
 
 ## Audit limitation
 
-A clean scan of selected files is not a complete history or repository security audit. Until the full audit is complete, this repository must remain private.
+A clean scan of selected files and passing tests are not a complete repository security/history audit. The original repository contains many active and historical branches. The GitHub connector cannot provide a full local clone or execute a complete-history secret scanner. Until a full clone-based audit is performed and reviewed, this repository must remain private.

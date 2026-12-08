@@ -4,6 +4,26 @@
   "private": true,
   "type": "module",
   "description": "Standalone market-data and trading-intelligence contracts",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./data-provider-entitlement-contract": "./src/data-provider-entitlement-contract.mjs",
+    "./g8-currency-coverage": "./src/g8-currency-coverage.mjs",
+    "./g8-currency-strength": "./src/g8-currency-strength.mjs",
+    "./cross-asset-contract": "./src/cross-asset-contract.mjs",
+    "./evidence-confluence": "./src/evidence-confluence.mjs",
+    "./intelligence-data-contract": "./src/intelligence-data-contract.mjs",
+    "./intelligence-provider-history": "./src/intelligence-provider-history.mjs",
+    "./market-analytics-contract": "./src/market-analytics-contract.mjs",
+    "./ohlc-data-contract": "./src/ohlc-data-contract.mjs",
+    "./ohlc-sync-contract": "./src/ohlc-sync-contract.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
   "engines": {
     "node": ">=22"
   },
