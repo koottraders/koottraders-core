@@ -1,29 +1,53 @@
 # KOOTTRADERS Core
 
-Standalone market-data and trading-intelligence contracts plus descriptive calculations extracted for independent reuse. The initial core includes provider-identification and entitlement metadata, but no network clients or provider credentials.
+A standalone, reusable JavaScript core for market-data contracts and explainable trading-intelligence primitives.
 
-> **Release status: private preparation.** This repository is not yet approved for public release. No license has been selected or added. Do not redistribute or treat this repository as an open-source release.
+**Status:** public early-stage open-source preview. The repository is intentionally separate from the private KOOTTRADERS application. It is not a production trading system and does not connect to brokers or execute trades.
 
-## Scope
+## Included
 
-The initial extraction is limited to standalone core contracts and deterministic calculations. It excludes the KOOTTRADERS application, user/account systems, Cloudflare Worker and Pages configuration, D1 migrations, production secrets and identifiers, MT5 bridge, proprietary SBT methodology, and all user or production data.
+The initial release contains ten focused modules covering:
 
-## Data and licensing
+- Provider identity and data-entitlement review contracts
+- G8 currency coverage and descriptive currency-strength calculations
+- Cross-asset observation validation
+- Evidence freshness, timestamp alignment, and confluence gates
+- Intelligence observation and provider-history contracts
+- Market analytics and correlation contracts
+- OHLC normalization and synchronization contracts
 
-The presence of an API, endpoint, or publicly accessible dataset does not establish permission to use, display, or redistribute its data. Integrators are responsible for confirming the exact provider, series, market, territory, and use-case permissions before use.
+The package has no external runtime dependencies. It uses native JavaScript ES modules and Node's built-in test runner.
 
-Core calculations are descriptive and depend on the quality, completeness, synchronization, provenance, and rights of supplied inputs. They do not guarantee results, forecast prices, place orders, or provide investment advice.
+## Requirements and tests
 
-## Development
-
-Requires a supported Node.js LTS release with native ES modules and the built-in test runner.
+- Node.js 22 or later
 
 ```sh
 npm test
 ```
 
-## Release gate
+The CI workflow runs the test suite on pushes and pull requests. The current published source should be treated as an early-stage preview; check the Actions status for the latest test result.
 
-Before public release, complete source provenance and ownership review, full history/secret audit, dependency and third-party notice review, legal review of provider references, clean-room build/test verification, and explicit owner approval. Add a license only after the owner confirms the choice.
+## Data rights and safety
 
-See [docs/release-status.md](docs/release-status.md) for the current checklist.
+An accessible API or public dataset does not automatically grant permission to use, display, store, or redistribute its data. Integrators must independently confirm the exact provider, instrument/series, territory, and intended use rights before connecting any data source.
+
+Provider entitlement defaults are fail-closed and require review where rights are not established. Do not treat successful connectivity as permission.
+
+Calculations are descriptive, depend on the quality and alignment of supplied inputs, and do not guarantee outcomes, forecast prices, place orders, or constitute investment advice.
+
+## Scope boundaries
+
+This repository does not include the KOOTTRADERS application, production infrastructure, Cloudflare configuration, D1 migrations, account or user data, credentials, MT5 bridge, broker execution, or the application's proprietary SBT methodology and decision engine.
+
+## Security
+
+Please do not report vulnerabilities, credentials, or personal information in public issues. Follow [SECURITY.md](SECURITY.md) for responsible reporting guidance.
+
+## Contributions
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution expectations.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
