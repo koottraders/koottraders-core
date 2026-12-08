@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {PROVIDER_POLICIES,policyFor,assessProviderEntitlement,assessSeriesEntitlement} from "../src/data-provider-entitlement-contract.mjs";
 test("provider catalog records conservative default rights and attribution",()=>{
  assert.ok(PROVIDER_POLICIES.length>=7);
- assert.equal(policyFor("twelve_data").defaultRightsState,"PERSONAL_INTERNAL_ONLY");
+ assert.equal(policyFor("twelve_data").defaultRightsState,"REVIEW_REQUIRED");
+ assert.equal(policyFor("ecb_statistics").defaultRightsState,"REVIEW_REQUIRED");
  assert.equal(policyFor("ecb_statistics").attributionRequired,true);
  assert.equal(policyFor("fred").seriesLevelReview,true);
 });
