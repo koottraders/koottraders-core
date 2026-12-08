@@ -27,14 +27,16 @@ The package has no runtime dependencies. CI uses Node's built-in test runner. Th
 
 - [x] Fresh-history core repository; no application Git history imported.
 - [x] Exact source blob hashes recorded for copied source modules.
+- [x] Targeted static pattern scan completed for staged source and test files; findings and limitations documented in [original-repository-audit-scope.md](original-repository-audit-scope.md).
 - [x] Focused self-contained Node tests and minimal CI workflow.
 - [x] Provider entitlement defaults fail closed; API availability does not imply rights.
 - [ ] Verify source ownership and provenance for every included file and authored test.
 - [ ] Review provider names and current primary-source terms; obtain legal review where required.
 - [ ] Review dependencies, copied snippets, generated code, third-party notices and attribution requirements.
-- [ ] Audit every original repository branch, tag, Git object, LFS object, Actions artifact/log and release asset for secrets/private material.
-- [ ] Run secret scanning against a full clone of the original repository and the staged repository's complete history.
-- [ ] Review package metadata, CI permissions, workflows, security policy and contribution documentation.
+- [ ] Audit every original repository branch, tag, Git object, LFS object, Actions artifact/log and release asset for secrets/private material (source currently has 349 branches and 543 default-branch commits).
+- [ ] Run Gitleaks/TruffleHog or equivalent against a full clone of the original repository and the staged repository's complete history.
+- [x] Add package entrypoint, SECURITY.md, CONTRIBUTING.md, Dependabot and minimal CI.
+- [ ] Review package metadata, CI permissions, workflows, security policy and contribution documentation; enable branch protection/rulesets before public release.
 - [ ] Obtain explicit owner approval before changing visibility or publishing a release.
 
 ## License decision
