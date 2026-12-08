@@ -16,7 +16,7 @@ test("calculates descriptive, synchronized G8 strength across the full 28-pair u
  assert.match(result.method,/not a forecast/i);
 });
 test("blocks mixed provider sources without a strict majority",()=>{
- const rows=fixture();rows[0]={...rows[0],source:"other"};
+ const rows=fixture();for(let i=14;i<28;i++)rows[i]={...rows[i],source:"other"};
  const result=calculateG8CurrencyStrength(rows);
  assert.equal(result.available,false);assert.match(result.reason,/mixed/i);
 });
@@ -26,6 +26,6 @@ test("blocks duplicate provider symbols and insufficient history",()=>{
  assert.equal(calculateG8CurrencyStrength(fixture().map(row=>({...row,candles:row.candles.slice(0,1)}))).available,false);
 });
 test("rejects incomplete or duplicate timestamp candles",()=>{
- const rows=fixture();rows[0]={...rows[0],candles:rows[0].candles.map((c,i)=>i===0?{...c,is_complete:false}:c)};
+ const rows=fixture().map(row=>({...row,candles:row.candles.map((c,i)=>i===0?{...c,is_complete:false}:c)}));
  assert.equal(calculateG8CurrencyStrength(rows).available,false);
 });
