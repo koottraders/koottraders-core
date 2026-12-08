@@ -1,10 +1,11 @@
-# Private core release status
+# Release status
 
-**Current state:** private preparation only. No public release is authorized.
+**Release stage:** early-stage public source preview for evaluation and community review. This is not a production-ready release or a security certification.
 
-## Current staged scope
+## Included scope
 
-Ten standalone modules are staged with ten focused Node test files:
+Ten standalone modules are included with ten focused Node test files:
+
 - Provider entitlement contract (provider policy defaults fail closed to review required)
 - G8 currency coverage and descriptive G8 currency strength
 - Cross-asset validation and exact timestamp alignment
@@ -12,7 +13,7 @@ Ten standalone modules are staged with ten focused Node test files:
 - Intelligence observation contracts and ECB CSV history parsing
 - Rolling market correlation, OHLC normalization and stored OHLC synchronization
 
-The package has no runtime dependencies. CI uses Node's built-in test runner. The package remains marked private and has no license.
+The package has no external runtime dependencies. CI uses Node's built-in test runner. The package metadata remains marked private to prevent accidental npm publication; GitHub source visibility and npm package publication are separate decisions.
 
 ## Exclusions
 
@@ -23,26 +24,25 @@ The package has no runtime dependencies. CI uses Node's built-in test runner. Th
 - Proprietary SBT methodology and application-specific decision engine
 - Production data, logs, backups, tokens, credentials or environment files
 
-## Required gates
+## Completed preparation
 
-- [x] Fresh-history core repository; no application Git history imported.
-- [x] Exact source blob hashes recorded for copied source modules.
-- [x] Targeted static pattern scan completed for staged source and test files; findings and limitations documented in [original-repository-audit-scope.md](original-repository-audit-scope.md).
-- [x] Focused self-contained Node tests and minimal CI workflow.
+- [x] Separate core repository with fresh Git history; no application Git history imported.
+- [x] Ten standalone modules and ten focused Node tests.
+- [x] Package entrypoint, SECURITY.md, CONTRIBUTING.md, Dependabot and CI workflow.
 - [x] Provider entitlement defaults fail closed; API availability does not imply rights.
-- [ ] Verify source ownership and provenance for every included file and authored test.
+- [x] Apache License 2.0 added for the core repository.
+
+## Remaining review items
+
+- [ ] Complete source ownership and provenance review for every included file and authored test.
 - [ ] Review provider names and current primary-source terms; obtain legal review where required.
-- [ ] Review dependencies, copied snippets, generated code, third-party notices and attribution requirements.
-- [ ] Audit every original repository branch, tag, Git object, LFS object, Actions artifact/log and release asset for secrets/private material (source currently has 349 branches and 543 default-branch commits).
-- [ ] Run Gitleaks/TruffleHog or equivalent against a full clone of the original repository and the staged repository's complete history.
-- [x] Add package entrypoint, SECURITY.md, CONTRIBUTING.md, Dependabot and minimal CI.
-- [ ] Review package metadata, CI permissions, workflows, security policy and contribution documentation; enable branch protection/rulesets before public release.
-- [ ] Obtain explicit owner approval before changing visibility or publishing a release.
+- [ ] Review copied snippets, generated code, third-party notices and attribution requirements.
+- [ ] Complete full-history secret scanning with a full clone and a dedicated scanner; the earlier targeted scan is not a substitute.
+- [ ] Review workflow permissions and repository security settings; enable branch protection/rulesets and required CI.
+- [ ] Verify public-facing issue/contact and vulnerability-reporting settings.
 
-## License decision
+## Security and maturity statement
 
-No license is present. Apache-2.0 is the current recommendation for a permissive core library with express patent provisions, but it is not selected. AGPL-3.0 remains an alternative if reciprocal network-use obligations are desired. Obtain legal review before final selection.
+The passing focused tests and earlier targeted text-pattern checks do not prove that every Git object, external artifact, dependency, provider reference, or third-party right has been fully audited. No full-history secret scan or comprehensive legal clearance is claimed here.
 
-## Audit limitation
-
-A clean scan of selected files and passing tests are not a complete repository security/history audit. The original repository contains many active and historical branches. The GitHub connector cannot provide a full local clone or execute a complete-history secret scanner. Until a full clone-based audit is performed and reviewed, this repository must remain private.
+Do not use this package as a live trading system. It contains contracts and descriptive calculations only; it does not connect to brokers, execute trades, or provide investment advice. Integrators remain responsible for validating market-data rights, input quality, and operational safeguards.
